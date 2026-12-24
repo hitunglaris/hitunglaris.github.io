@@ -576,3 +576,23 @@ window.ke=function(id){
 };
 })();
 </script>
+<script>
+(function(){
+var k=document.getElementById('kalkulator');
+var g=document.querySelector('.grid');
+if(k&&g)g.after(k);
+k.style.background='#fff';k.style.color='#111';
+k.querySelector('#kalLayar').style.cssText='text-align:right;font-size:40px;padding:20px;min-height:84px;word-break:break-all;background:#f3f4f6;border-radius:14px;margin-bottom:12px';
+k.querySelectorAll('button').forEach(function(b){
+ var t=b.textContent;
+ var op=['÷','×','−','+','='].includes(t);
+ var abu=['AC','⌫','%'].includes(t);
+ b.style.cssText='height:64px;width:auto;margin:0;border:0;border-radius:14px;font-size:24px;cursor:pointer;color:'+(op?'#fff':'#111')+';background:'+(op?'#16a34a':abu?'#e5e7eb':'#f9fafb');
+});
+window.ke=function(id){
+ document.querySelectorAll('.tool').forEach(function(x){x.style.display=x.id==id?'block':'none'});
+ var t=document.getElementById(id);
+ if(t)t.scrollIntoView();
+};
+})();
+</script>
