@@ -563,3 +563,16 @@ document.querySelectorAll('.tool').forEach(function(x){
 });
 })();
 </script>
+<script>
+(function(){
+var k=document.getElementById('kalkulator');
+var tools=[...document.querySelectorAll('section.tool')].filter(function(x){return x!==k});
+if(k&&tools.length)tools[tools.length-1].after(k);
+if(k)k.querySelectorAll('button').forEach(function(b){b.style.width='72px';b.style.margin='0 auto'});
+window.ke=function(id){
+ document.querySelectorAll('.tool').forEach(function(x){x.style.display=x.id==id?'block':'none'});
+ var t=document.getElementById(id);
+ if(t)t.scrollIntoView();
+};
+})();
+</script>
