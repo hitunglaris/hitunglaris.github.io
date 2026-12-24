@@ -614,3 +614,22 @@ var grid=document.querySelector('.grid');
 if(kartu&&grid)grid.prepend(kartu);
 })();
 </script>
+<script>
+(function(){
+var btn=document.createElement('button');
+btn.textContent='📥 Download Aplikasi';
+btn.style.cssText='display:block;width:calc(100% - 32px);margin:16px;padding:16px;border:0;border-radius:14px;background:#16a34a;color:#fff;font-size:18px;font-weight:bold;cursor:pointer';
+var grid=document.querySelector('.grid');
+if(grid)grid.before(btn);else document.body.prepend(btn);
+var promptInstall=null;
+window.addEventListener('beforeinstallprompt',function(e){
+ e.preventDefault();
+ promptInstall=e;
+});
+ btn.onclick=function(){
+if(promptInstall){promptInstall.prompt();}
+else if(/iphone|ipad/i.test(navigator.userAgent)){alert('Ketuk tombol Share di bawah, lalu pilih Add to Home Screen');}
+else{alert('Kalau sudah terinstall, buka aplikasinya dari layar utama. Kalau belum, buka situs ini di Chrome, ketuk menu titik tiga, lalu pilih Install aplikasi');}
+};
+})();
+</script>
