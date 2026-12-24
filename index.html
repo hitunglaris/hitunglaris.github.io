@@ -600,3 +600,10 @@ window.ke=function(id){
 document.getElementById('kalkulator').style.touchAction='manipulation';
 document.querySelectorAll('#kalkulator button').forEach(function(b){b.style.touchAction='manipulation'});
 </script>
+<script>
+(function(){
+var k=document.getElementById('kalkulator');
+var grids=document.querySelectorAll('.grid');
+if(k&&grids.length)grids[grids.length-1].after(k);
+})();
+</script>
