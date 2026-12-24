@@ -642,3 +642,10 @@ var cta=[...document.querySelectorAll('button,a')].find(function(b){return b.tex
 if(dl&&cta){dl.style.width='auto';dl.style.margin='16px auto';cta.after(dl);}
 })();
 </script>
+<script>
+(function(){
+var dl=[...document.querySelectorAll('button')].find(function(b){return b.textContent.includes('Download Aplikasi')});
+var mulai=[...document.querySelectorAll('button,a')].find(function(b){return b.textContent.includes('Mulai Hitung')});
+if(dl&&mulai){dl.textContent='📥 Download';dl.style.padding='8px 12px';dl.style.fontSize='13px';dl.style.margin='0';mulai.before(dl);}
+})();
+</script>
