@@ -377,3 +377,69 @@ function setTopik(b){topik=b.innerText;var bs=b.parentNode.querySelectorAll('but
 document.querySelectorAll('p,div,footer,small,span').forEach(function(e){if(e.textContent.indexOf('Gratis dipakai')>-1&&e.textContent.indexOf('Kebijakan Privasi')<0&&e.querySelectorAll('*').length<3)e.remove()});document.querySelectorAll('footer').forEach(function(e){if(e.textContent.indexOf('Kalkulator gratis buat penjual')>-1&&e.textContent.indexOf('Kebijakan Privasi')<0)e.remove()});var s=document.createElement('style');s.textContent='@media(min-width:900px){body>div,main,.container,.wrap,.wrapper,.app,#app{max-width:1080px!important;width:92%!important;margin-left:auto!important;margin-right:auto!important}}';document.head.appendChild(s);
 </script>
 </body></html>
+<script>
+(function(){
+var kartu=document.createElement('div');
+kartu.className='card';
+kartu.innerHTML='<div class="ic">🔢</div><h3>Kalkulator</h3><p>Hitung cepat tambah, kurang, kali, bagi.</p>';
+kartu.onclick=function(){ke('kalkulator')};
+document.querySelector('.grid').appendChild(kartu);
+
+var s=document.createElement('section');
+s.className='tool';s.id='kalkulator';
+s.style.background='#000';s.style.color='#fff';
+s.innerHTML='<h2>🔢 Kalkulator</h2>'+
+'<div id="kalLayar" style="text-align:right;font-size:48px;padding:30px 10px;min-height:110px;word-break:break-all">0</div>'+
+'<div id="kalTombol" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px"></div>';
+document.querySelector('footer').before(s);
+
+var expr='';
+var layar=s.querySelector('#kalLayar');
+var wadah=s.querySelector('#kalTombol');
+function gambar(){layar.textContent=expr?expr.replace(/\./g,','):'0'}
+function hitung(){
+ try{
+  var e=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+  if(!/^[0-9+\-*/.() ]+$/.test(e))throw 0;
+  var h=Function('return('+e+')')();
+  expr=String(Math.round(h*1e10)/1e10);
+ }catch(x){expr=''}
+ gambar();
+}
+['AC','⌫','%','÷','7','8','9','× var b=document.createElement('button');
+ b.textContent=t;
+ var abu=['AC','⌫','%'].includes(t);
+ var oren=['÷','×','−','+','='].includes(t);
+ b.style.cssText='height:72px;border:0;border-radius:50%;font-size:28px;cursor:pointer;color:'+(abu?'#000':'#fff')+';background:'+(abu?'#a5a5a5':oren?'#ff9f0a':'#333');
+ b.onclick=function(){
+  if(t=='AC')expr='';
+  else if(t=='⌫')expr=expr.slice(0,-1);
+  else if(t=='=')return hitung();
+  else if(t=='%'){expr=expr?'('+expr+')/100':'';return hitung()}
+  else if(t=='+/-')expr=expr.startsWith('-(')?expr.slice(2,-1):'-('+expr+')';
+  else if(t==',')expr+='.';
+  else expr+=t;
+  gambar();
+ };
+ wadah.appendChild(b);
+});
+
+function tampilTool(id){
+ document.querySelectorAll('.tool').forEach(function(x){
+  x.style.display=x.id==id?'block':'none';
+ });
+ var t=document.getElementById(id);
+ if(t)t.scrollIntoView({behavior:'smooth'});
+}
+window.ke=tampilTool;
+
+var secs=[...document.querySelectorAll('section.tool')];
+document.querySelectorAll('#menuFooter a').forEach(function(a,i){
+ if(secs[i])a.onclick=function(e){e.preventDefault();tampilTool(secs[i].id)};
+});
+
+document.querySelectorAll('.tool').forEach(function(x){
+ x.style.display=x.id=='hpp'?'block':'none';
+});
+})();
+</script>
