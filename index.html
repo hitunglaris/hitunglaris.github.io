@@ -633,3 +633,12 @@ else{alert('Kalau sudah terinstall, buka aplikasinya dari layar utama. Kalau bel
 };
 })();
 </script>
+<script>
+(function(){
+var reset=[...document.querySelectorAll('button')].find(function(b){return b.textContent.includes('Reset')});
+if(reset)reset.style.display='none';
+var dl=[...document.querySelectorAll('button')].find(function(b){return b.textContent.includes('Download Aplikasi')});
+var cta=[...document.querySelectorAll('button,a')].find(function(b){return b.textContent.includes('Hitung HPP Sekarang')});
+if(dl&&cta){dl.style.width='auto';dl.style.margin='16px auto';cta.after(dl);}
+})();
+</script>
