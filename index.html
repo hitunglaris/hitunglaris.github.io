@@ -607,3 +607,10 @@ var grids=document.querySelectorAll('.grid');
 if(k&&grids.length)grids[grids.length-1].after(k);
 })();
 </script>
+<script>
+(function(){
+var kartu=[...document.querySelectorAll('.card')].find(function(c){return c.textContent.includes('Kalkulator')});
+var grid=document.querySelector('.grid');
+if(kartu&&grid)grid.prepend(kartu);
+})();
+</script>
